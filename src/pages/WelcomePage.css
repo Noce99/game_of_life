@@ -1,0 +1,96 @@
+#welcome {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 32px 24px 64px;
+}
+
+#welcome h1 {
+  margin: 0;
+  text-align: center;
+}
+
+#welcome .field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+#welcome label,
+#welcome legend {
+  font-size: 15px;
+  color: var(--text-h);
+}
+
+#welcome input {
+  font: inherit;
+  font-size: 16px;
+  color: var(--text-h);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+#welcome input[type='file'] {
+  min-width: 320px;
+  max-width: 100%;
+  cursor: pointer;
+}
+
+#welcome input[type='number'] {
+  width: 120px;
+}
+
+#welcome input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+#welcome .universe {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 16px 32px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 24px 20px;
+}
+
+#welcome .error,
+#welcome .notice {
+  margin: 0;
+  font-size: 14px;
+  max-width: 420px;
+}
+
+#welcome .error {
+  color: #e5484d;
+}
+
+#welcome .notice {
+  color: #30a46c;
+}
+
+#welcome .start {
+  font: inherit;
+  font-size: 16px;
+  color: var(--text-h);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  border-radius: 6px;
+  padding: 10px 24px;
+  cursor: pointer;
+}
+
+#welcome .start:hover:not(:disabled) {
+  background: var(--accent);
+  color: #fff;
+}
+
+#welcome .start:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

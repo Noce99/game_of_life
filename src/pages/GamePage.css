@@ -1,0 +1,97 @@
+#game {
+  flex: none;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+#game .controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+#game button {
+  font: inherit;
+  font-size: 15px;
+  color: var(--text-h);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  border-radius: 6px;
+  padding: 6px 16px;
+  cursor: pointer;
+}
+
+#game button:hover:not(:disabled) {
+  background: var(--accent);
+  color: #fff;
+}
+
+#game button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#game label {
+  font-size: 15px;
+  color: var(--text-h);
+}
+
+#game input[type='range'] {
+  accent-color: var(--accent);
+  width: 160px;
+}
+
+/* Both readouts change every generation; tabular digits stop the row from
+   shifting sideways as they do. */
+#game .speed,
+#game .counter {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+#game .counter {
+  margin-left: auto;
+}
+
+/* Only the board scrolls — the controls stay in view at any universe size. */
+#game .board {
+  flex: 1;
+  overflow: scroll;
+}
+
+/* Chromium honours ::-webkit-scrollbar only while `scrollbar-color` is unset,
+   and that property is the sole way to colour Firefox's bars — so each engine
+   gets its own rule. `-moz-appearance` is the Firefox-only gate. Firefox can't
+   be made thicker than `auto`. */
+@supports (-moz-appearance: none) {
+  #game .board {
+    scrollbar-width: auto;
+    scrollbar-color: #aa3bff #1f9d55;
+  }
+}
+
+#game canvas {
+  display: block;
+}
+
+#game .board::-webkit-scrollbar {
+  width: 18px;
+  height: 18px;
+}
+
+#game .board::-webkit-scrollbar-track {
+  background: #1f9d55;
+}
+
+#game .board::-webkit-scrollbar-thumb {
+  background: #aa3bff;
+  border: 3px solid #1f9d55;
+  border-radius: 9px;
+}
+
+#game .board::-webkit-scrollbar-corner {
+  background: #1f9d55;
+}
