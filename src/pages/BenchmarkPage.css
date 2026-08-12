@@ -1,0 +1,111 @@
+#benchmark {
+  flex: none;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+#benchmark .controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+#benchmark .progress {
+  flex: 1;
+  height: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* Eased, because the bar jumps a whole file at a time — a short pattern would
+   otherwise flick past unseen. */
+#benchmark .bar {
+  height: 100%;
+  background: var(--accent);
+  transition: width 120ms linear;
+}
+
+/* Both readouts change constantly; tabular digits stop the row from shifting
+   sideways as they do. */
+#benchmark .counter {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Archive paths can be long, and the bar must not be squeezed out by one. */
+#benchmark .name {
+  font-size: 15px;
+  color: var(--text-h);
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#benchmark .error {
+  flex: 1;
+  margin: 0;
+  font-size: 15px;
+  color: #e5484d;
+}
+
+#benchmark button {
+  font: inherit;
+  font-size: 15px;
+  color: var(--text-h);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  border-radius: 6px;
+  padding: 6px 16px;
+  cursor: pointer;
+}
+
+#benchmark button:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Only the board scrolls — the progress bar stays in view at any universe size. */
+#benchmark .board {
+  flex: 1;
+  overflow: scroll;
+}
+
+/* Chromium honours ::-webkit-scrollbar only while `scrollbar-color` is unset,
+   and that property is the sole way to colour Firefox's bars — so each engine
+   gets its own rule. `-moz-appearance` is the Firefox-only gate. Firefox can't
+   be made thicker than `auto`. */
+@supports (-moz-appearance: none) {
+  #benchmark .board {
+    scrollbar-width: auto;
+    scrollbar-color: #aa3bff #1f9d55;
+  }
+}
+
+#benchmark canvas {
+  display: block;
+}
+
+#benchmark .board::-webkit-scrollbar {
+  width: 18px;
+  height: 18px;
+}
+
+#benchmark .board::-webkit-scrollbar-track {
+  background: #1f9d55;
+}
+
+#benchmark .board::-webkit-scrollbar-thumb {
+  background: #aa3bff;
+  border: 3px solid #1f9d55;
+  border-radius: 9px;
+}
+
+#benchmark .board::-webkit-scrollbar-corner {
+  background: #1f9d55;
+}

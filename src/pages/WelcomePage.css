@@ -4,12 +4,51 @@
   flex-direction: column;
   align-items: center;
   gap: 28px;
-  padding: 32px 24px 64px;
+  padding-top: 32px;
 }
 
 #welcome h1 {
   margin: 0;
+  padding: 0 24px;
   text-align: center;
+}
+
+/* The two sides fill what is left of the page, so their backgrounds run to the
+   bottom edge and meet in the middle. They wrap into a single column when there
+   is no room for two. */
+#welcome .panes {
+  flex: 1;
+  align-self: stretch;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+#welcome .pane {
+  flex: 1;
+  min-width: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 32px 24px 64px;
+}
+
+#welcome .pane.game {
+  background: var(--bg);
+}
+
+/* A neutral shade rather than a second accent tint: the buttons, their borders
+   and the focus ring are all accent, and the pane behind them has to stay out
+   of that family to read as a background. */
+#welcome .pane.benchmark {
+  background: var(--surface);
+}
+
+#welcome h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--text-h);
 }
 
 #welcome .field {

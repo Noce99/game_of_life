@@ -1,0 +1,79 @@
+#report {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 48px 24px 64px;
+}
+
+/* The headline is the total time, so it takes the h1 the other pages give their
+   title. */
+#report h1 {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+#report .summary {
+  margin: 0;
+  font-size: 15px;
+  text-align: center;
+  max-width: 640px;
+}
+
+#report table {
+  border-collapse: collapse;
+  min-width: 520px;
+  max-width: 100%;
+  font-size: 15px;
+}
+
+#report th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--text-h);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 16px;
+}
+
+#report td {
+  border-bottom: 1px solid var(--border);
+  padding: 6px 16px;
+}
+
+#report tbody tr:nth-child(even) {
+  background: var(--surface);
+}
+
+/* Times and counts are read down the column, not across the row. */
+#report th:not(:first-child),
+#report .number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#report .error {
+  color: #e5484d;
+}
+
+#report .actions {
+  display: flex;
+  gap: 16px;
+}
+
+#report button {
+  font: inherit;
+  font-size: 16px;
+  color: var(--text-h);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  border-radius: 6px;
+  padding: 10px 24px;
+  cursor: pointer;
+}
+
+#report button:hover {
+  background: var(--accent);
+  color: #fff;
+}
