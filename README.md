@@ -16,3 +16,11 @@ npm run lint     # oxlint
 ```
 
 See [CLAUDE.md](CLAUDE.md) for how the code is organised.
+
+## The program running on MAX3.LIF
+![A gif of the program running in MAX3.LIF](assets/max3_example.gif)
+## Results on a simple Benchmark
+### Firefox
+![An image showing the results on a simple benchmark on Firefox](assets/firefox_benchmark_results.png)
+### Chromite
+![An image showing the results on a simple benchmark on Chromite](assets/chromite_benchmark_results.png)

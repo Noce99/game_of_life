@@ -109,7 +109,7 @@ function ReportPage({ report, onExit }) {
         </button>
         {/* Nothing else leads off this page, and the run is over. */}
         <button type="button" onClick={onExit}>
-          New benchmark
+          Welcome Page
         </button>
       </div>
     </main>
